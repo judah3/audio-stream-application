@@ -1,0 +1,104 @@
+<Window x:Class="AudioStreamingApp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Audio Streaming App"
+        Height="380"
+        Width="760"
+        MinHeight="320"
+        MinWidth="680"
+        Closing="MainWindow_OnClosing"
+        Loaded="MainWindow_OnLoaded"
+        StateChanged="MainWindow_OnStateChanged">
+    <Grid Margin="16">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <TextBlock FontSize="20" FontWeight="SemiBold" Text="Application Audio Streamer" />
+
+        <Grid Grid.Row="1" Margin="0,14,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="170" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+
+            <TextBlock VerticalAlignment="Center" Text="Source Application" />
+            <ComboBox x:Name="ProcessComboBox"
+                      Grid.Column="1"
+                      Margin="10,0,10,0"
+                      DisplayMemberPath="DisplayName"
+                      MinWidth="420" />
+            <Button Grid.Column="2"
+                    Width="90"
+                    Height="28"
+                    Click="RefreshProcessesButton_OnClick"
+                    Content="Refresh" />
+        </Grid>
+
+        <Grid Grid.Row="2" Margin="0,12,0,0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="170" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <TextBlock VerticalAlignment="Center" Text="WebSocket URL" />
+            <TextBox x:Name="ServerUrlTextBox"
+                     Grid.Column="1"
+                     Margin="10,0,0,0"
+                     VerticalContentAlignment="Center"
+                     Text="ws://127.0.0.1:8765/audio" />
+        </Grid>
+
+        <StackPanel Grid.Row="3"
+                    Margin="0,16,0,0"
+                    Orientation="Horizontal">
+            <Button x:Name="StartStreamingButton"
+                    Width="140"
+                    Height="32"
+                    Margin="0,0,8,0"
+                    Click="StartStreamingButton_OnClick"
+                    Content="Start Streaming" />
+            <Button x:Name="StopStreamingButton"
+                    Width="140"
+                    Height="32"
+                    IsEnabled="False"
+                    Click="StopStreamingButton_OnClick"
+                    Content="Stop Streaming" />
+        </StackPanel>
+
+        <Border Grid.Row="4"
+                Margin="0,16,0,0"
+                Padding="12"
+                BorderBrush="#D0D0D0"
+                BorderThickness="1"
+                CornerRadius="6">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <TextBlock FontWeight="SemiBold" VerticalAlignment="Center" Text="Status:" />
+                <Ellipse x:Name="StatusEllipse"
+                         Grid.Column="1"
+                         Width="12"
+                         Height="12"
+                         Margin="10,0,8,0"
+                         Fill="DarkGray"
+                         VerticalAlignment="Center" />
+                <TextBlock x:Name="StatusTextBlock"
+                           Grid.Column="2"
+                           VerticalAlignment="Center"
+                           Text="Not Connected" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

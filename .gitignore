@@ -1,0 +1,50 @@
+# ------------------------------
+# .NET / Visual Studio
+# ------------------------------
+bin/
+obj/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+[Bb]uild/
+[Ll]og/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.cache
+
+# ------------------------------
+# Node / Vite
+# ------------------------------
+node_modules/
+dist/
+coverage/
+.vite/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ------------------------------
+# Environment / local config
+# ------------------------------
+.env
+.env.*
+!.env.example
+*.local
+
+# ------------------------------
+# Logs / runtime output
+# ------------------------------
+logs/
+*.log
+
+# ------------------------------
+# IDE / OS
+# ------------------------------
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
